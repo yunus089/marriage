@@ -71,20 +71,20 @@ const FALLBACK_IMAGE: Record<string, string> = {
 const HOW_STEPS = [
   {
     num: "01",
-    title: "Erstellt euren Brief",
-    body: "Gaestezahl, Kulturmix, Rituale und Familienrahmen einmal sauber erfassen statt dieselben Infos zehnmal zu verschicken.",
+    title: "Erzaehlt uns von eurer Feier",
+    body: "Nicht nur Ort und Gaestezahl. Sondern auch Rituale, Catering-Regeln und wer in der Familie am Ende mit am Tisch sitzt.",
     icon: "💬",
   },
   {
     num: "02",
-    title: "Erhaltet eure Shortlist",
-    body: "Wir zeigen euch die Venues und Teams, die operativ passen und sich fuer Familie und Community vertretbar anfuehlen.",
+    title: "Wir kuratieren eure echte Auswahl",
+    body: "Keine endlose Liste. Sondern Partner, die zu eurer Feier passen und sich fuer Familie, Ablauf und Budget richtig anfuehlen.",
     icon: "❤️",
   },
   {
     num: "03",
-    title: "Fragt Intros an",
-    body: "Geht mit einem qualifizierten Brief in den Kontakt statt mit losen Fragen, Screenshots und WhatsApp-Chaos.",
+    title: "Trefft die Entscheidung mit Ruhe",
+    body: "Mit klarer Passung und einer starken Shortlist fuehlt sich der naechste Schritt nicht mehr nach Gluecksspiel an.",
     icon: "✉️",
   },
 ];
@@ -328,7 +328,7 @@ export default function LandingPage() {
       {/* ══════════════════════════════════════
           HERO — Warm, Emotional, Search-First
           ══════════════════════════════════════ */}
-      <section className="relative pt-24 pb-10 px-4 text-center overflow-hidden">
+      <section className="hero-stage relative pt-24 pb-14 px-4 text-center overflow-hidden">
         {/* Warm background wash */}
         <div className="absolute inset-0 pointer-events-none z-0" aria-hidden>
           <div
@@ -340,29 +340,49 @@ export default function LandingPage() {
           />
         </div>
 
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="luxury-shell relative z-10 max-w-5xl mx-auto px-4">
           {/* Warm eyebrow */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-warm/8 border border-accent-warm/20 text-accent-warm text-[12px] font-semibold mb-7">
+          <div className="reveal-fast inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-warm/8 border border-accent-warm/20 text-accent-warm text-[12px] font-semibold mb-7" style={{ animationDelay: "80ms" }}>
             <span>🌙</span>
-            <span>Euer großer Tag verdient das Beste</span>
+            <span>Fuer grosse Feiern mit Geschmack, Tradition und Rueckhalt in der Familie</span>
           </div>
 
-          {/* Hero Headline — warm, human, not corporate */}
-          <h1
-            className="font-display font-semibold text-foreground mb-5 tracking-tight leading-[1.2]"
-            style={{ fontSize: "clamp(2.4rem, 6vw, 4.2rem)" }}
-          >
-            Erstellt zuerst euren<br />
-            <span className="gold-gradient-text italic">Hochzeitsbrief.</span>
-          </h1>
+          <div className="grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:text-left">
+            <div>
+              <div className="reveal-fast mb-3 text-[11px] font-bold uppercase tracking-[0.26em] text-text-subtle" style={{ animationDelay: "150ms" }}>
+                kuratierte partner fuer grosse feierkultur
+              </div>
+              <h1
+                className="reveal-fast font-display font-semibold text-foreground mb-5 tracking-tight leading-[1.03]"
+                style={{ fontSize: "clamp(2.7rem, 6.2vw, 5.1rem)", animationDelay: "220ms" }}
+              >
+                Die richtige Feier
+                <br />
+                <span className="gold-gradient-text italic">beginnt mit den richtigen Partnern.</span>
+              </h1>
 
-          <p className="text-text-muted text-[15.5px] leading-relaxed mb-10 max-w-xl mx-auto">
-            Ein sauberer Brief statt 20 loser Anfragen.<br />
-            Fuer grosse multikulturelle Hochzeiten mit echter Passung bei Venue, Ritualen und Familien-Setup.
-          </p>
+              <p className="reveal-fast text-text-muted text-[15.5px] leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0" style={{ animationDelay: "320ms" }}>
+                Fuer Hochzeiten, bei denen nicht nur alles schoen aussehen soll,
+                sondern sich auch fuer Eltern, Familie und eure ganze Feier richtig anfuehlen muss.
+              </p>
+            </div>
+
+            <div className="reveal-slow hero-quote text-left lg:mt-16 lg:max-w-[430px] lg:justify-self-end" style={{ animationDelay: "280ms" }}>
+              <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-accent-gold">
+                Der Unterschied
+              </div>
+              <p className="font-display text-[20px] leading-relaxed text-foreground">
+                Kein Portal fuer offene Tabs.
+              </p>
+              <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-text-muted">
+                Sondern eine Auswahl, die nicht erst erklaert werden muss,
+                sondern sich schon beim ersten Zeigen nach <span className="italic text-accent-gold">eurer Feier</span> anfuehlt.
+              </p>
+            </div>
+          </div>
 
           {/* ── Airbnb-style Search Bar ── */}
-          <div className="search-bar max-w-2xl mx-auto mb-4">
+          <div className="reveal-fast search-bar max-w-2xl mx-auto mb-4 lg:mx-0" style={{ animationDelay: "420ms" }}>
             <div
               className="flex-1 flex items-center px-5 gap-3 cursor-pointer hover:bg-surface transition-colors"
               onClick={() => {
@@ -425,13 +445,13 @@ export default function LandingPage() {
               aria-label="Hochzeitsbrief starten"
             >
               <Search className="w-4 h-4" />
-              <span className="hidden sm:inline">Brief starten</span>
+              <span className="hidden sm:inline">Auswahl beginnen</span>
             </button>
           </div>
 
           {/* Quick suggestions */}
-          <div className="flex flex-wrap items-center justify-center gap-2 text-[12px]">
-            <span className="text-text-subtle">Beliebt:</span>
+          <div className="reveal-fast flex flex-wrap items-center justify-center gap-2 text-[12px] lg:justify-start" style={{ animationDelay: "500ms" }}>
+            <span className="text-text-subtle">Typische Suchen:</span>
             {["Muenchen · 320 Gaeste", "Halal + eigenes Catering", "Kina + Nikah + Eltern im Kreis"].map((s) => (
               <button
                 key={s}
@@ -441,8 +461,51 @@ export default function LandingPage() {
               </button>
             ))}
           </div>
+
+          <div className="mt-12 editorial-storyline text-left">
+            <div className="reveal-slow editorial-card p-6 md:p-7 soft-orbit" style={{ animationDelay: "560ms" }}>
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-gold">
+                Weniger Planungschaos
+              </div>
+              <p className="font-display text-[22px] leading-snug text-foreground">
+                Ein ruhigerer Start
+                <br />
+                <span className="italic text-text-muted">fuer eine Feier mit vielen Stimmen.</span>
+              </p>
+              <p className="mt-4 text-[13px] leading-relaxed text-text-muted">
+                Statt Rueckrufen, Screenshots und offenen Fragen in jeder Familiengruppe
+                beginnt eure Suche mit einem klaren Bild.
+              </p>
+            </div>
+
+            <div className="reveal-fast editorial-card p-5 md:translate-y-10" style={{ animationDelay: "700ms" }}>
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-gold">
+                Mehr Ruhe in der Entscheidung
+              </div>
+              <p className="text-[13px] leading-relaxed text-text-muted">
+                Shortlists, die nicht nur schoen aussehen, sondern auch vor Eltern,
+                Erwartungen und Budgetfragen tragen.
+              </p>
+            </div>
+
+            <div className="reveal-fast editorial-card p-5 md:-translate-y-4" style={{ animationDelay: "820ms" }}>
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-gold">
+                Mehr Niveau im Match
+              </div>
+              <p className="text-[13px] leading-relaxed text-text-muted">
+                Partner, die eure Rituale nicht erst erklaert bekommen muessen,
+                sondern sie mit Stil und Erfahrung begleiten.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
+
+      <div className="px-4 pb-2 pt-2">
+        <div className="editorial-divider mx-auto max-w-4xl">
+          kuratiert fuer grosse Feiern mit kultureller Tiefe
+        </div>
+      </div>
 
       {/* ══════════════════════════════════════
           CATEGORY CHIPS — Airbnb Style
@@ -493,12 +556,29 @@ export default function LandingPage() {
           LISTINGS GRID — Product-First
           ══════════════════════════════════════ */}
       <div ref={sec1} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sec">
+        <div className="mb-10 grid gap-5 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <div className="reveal">
+            <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-text-subtle">
+              Kuratierter erster Eindruck
+            </div>
+            <h2 className="section-title">
+              Keine endlose Liste.
+              <br />
+              <span className="gold-gradient-text italic">Sondern eine erste Auswahl mit Haltung.</span>
+            </h2>
+          </div>
+          <p className="reveal reveal-d2 max-w-xl text-[14px] leading-relaxed text-text-muted lg:justify-self-end">
+            Diese Partner stehen hier nicht, weil sie laut sind. Sondern weil sie fuer grosse Feiern,
+            kulturelle Tiefe und echte Familienrealitaet deutlich besser passen als generische Portaleintraege.
+          </p>
+        </div>
+
         {/* Section header */}
-        <div className="flex items-baseline justify-between mb-8">
+        <div className="mb-8 flex items-baseline justify-between border-t border-line pt-6">
           <div>
             <h2 className="section-title">
               {activeCategory === "all"
-                ? "Alle verfügbaren Partner"
+                ? "Eine Auswahl fuer euren ersten Eindruck"
                 : CATEGORIES.find((c) => c.id === activeCategory)?.label}
             </h2>
             <p className="text-text-muted text-[13px] mt-1">
@@ -507,7 +587,7 @@ export default function LandingPage() {
                   <Loader2 className="w-3 h-3 animate-spin" /> Lade Partner...
                 </span>
               ) : (
-                `${displayedVendors.length} Partner die eure Kriterien erfüllen`
+                `${displayedVendors.length} Partner, die zu eurer Suche passen`
               )}
             </p>
           </div>
@@ -515,7 +595,7 @@ export default function LandingPage() {
             href="/matching"
             className="hidden sm:flex items-center gap-1.5 text-[13px] font-semibold text-foreground underline underline-offset-4 hover:text-accent-gold transition-colors"
           >
-            Brief starten <ArrowRight className="w-3.5 h-3.5" />
+            Auswahl beginnen <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
@@ -578,11 +658,12 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 reveal">
             <h2 className="section-title mb-3">
-              So einfach findet ihr<br />
-              <em className="italic gold-gradient-text">euren Traumpartner.</em>
+              Von erster Ueberforderung
+              <br />
+              <em className="italic gold-gradient-text">zur Auswahl mit Haltung.</em>
             </h2>
-            <p className="text-text-muted text-[14px] max-w-md mx-auto">
-              Keine Verträge, kein Stress — nur echte Menschen, die eure Feier unvergesslich machen.
+            <p className="text-text-muted text-[14px] max-w-xl mx-auto">
+              Wirklich gute Entscheidungen wirken nicht laut. Sie fuehlen sich frueh stimmig an.
             </p>
           </div>
 
@@ -607,9 +688,9 @@ export default function LandingPage() {
           <div className="text-center mt-12 reveal">
             <Link
               href="/matching"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-[14px] font-semibold bg-foreground text-background hover:opacity-88 transition-all"
-            >
-              Jetzt kostenlos starten
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-[14px] font-semibold bg-foreground text-background hover:opacity-88 transition-all"
+          >
+              Auswahl beginnen
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -650,22 +731,25 @@ export default function LandingPage() {
             {/* Copy */}
             <div className="reveal">
               <span className="text-[11px] font-bold text-accent-warm uppercase tracking-widest block mb-5">
-                Eure Einzigartigkeit zählt
+                Hochzeiten mit kultureller Tiefe brauchen mehr als Standard
               </span>
               <h2 className="section-title mb-6" style={{ fontSize: "clamp(1.8rem, 3.5vw, 3rem)" }}>
-                Jede Hochzeit erzählt<br />
-                <em className="italic font-display gold-gradient-text">eine andere Geschichte.</em>
+                Ihr plant nicht einfach
+                <br />
+                <em className="italic font-display gold-gradient-text">irgendein Event.</em>
               </h2>
               <p className="text-text-muted text-[14.5px] leading-relaxed mb-8">
-                Ob Kına-Abend mit 300 Gästen, Zaffe-Einzug mit Trommeln oder Baraat-Umzug durch die Stadt — wir kennen eure Traditionen und finden Dienstleister, die sie mit Herzblut leben.
+                Ihr plant einen Abend, ueber den in eurer Familie noch Jahre gesprochen wird.
+                Einen Ort, an dem sich Rituale richtig anfuehlen, Eltern mitgehen
+                und ihr nicht bei jeder Entscheidung gegen Widerstand argumentieren muesst.
               </p>
 
               <div className="space-y-4 mb-10">
                 {[
-                  "11 Kulturen & Traditionen abgedeckt",
-                  "Halal-Catering & alkoholfreie Events",
-                  "Mehrsprachige Dienstleister (DE, TR, AR, AL, ...)",
-                  "Kına, Nikah, Zaffe, Baraat & mehr",
+                  "Venues fuer 250 bis 600+ Gaeste",
+                  "Halal, eigenes Catering, Kına, Nikah, Baraat und andere echte Anforderungen",
+                  "Mehrsprachige Teams mit kulturellem Gefuehl",
+                  "Shortlists, die auch unter Familien- und Budgetdruck tragen",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3 text-[13.5px] text-foreground/80">
                     <div className="w-5 h-5 rounded-full bg-accent-emerald/15 border border-accent-emerald/30 flex items-center justify-center shrink-0">
@@ -694,9 +778,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center mb-14 reveal">
-            <h2 className="section-title mb-3">
-              Paare, die ihren<br />
-              <em className="italic gold-gradient-text">Traumpartner gefunden haben.</em>
+              <h2 className="section-title mb-3">
+              Nicht nur schoene Orte.
+              <br />
+              <em className="italic gold-gradient-text">Sondern die Wahl, hinter der ihr stehen koennt.</em>
             </h2>
           </div>
 
@@ -705,23 +790,23 @@ export default function LandingPage() {
               {
                 name: "Ayşe & Mehmet",
                 city: "Köln",
-                text: "Wir haben in 20 Minuten die perfekte Location für 450 Gäste gefunden. Alles war Halal, der Kına-Raum war inklusive — wir hätten das nie alleine geschafft.",
+                text: "Wir hatten fuenf verschiedene Meinungen in der Familie. Die Shortlist war das erste Mal, dass sich etwas ruhig, klar und machbar angefuehlt hat.",
                 rating: 5,
-                culture: "🇹🇷 Türkische Hochzeit",
+                culture: "🇹🇷 Tuerkisch · 420 Gaeste",
               },
               {
                 name: "Layla & Ahmed",
                 city: "Frankfurt",
-                text: "Der Zaffe-Einzug war ein Traum. MosaicMatch hat uns einen Caterer gefunden, der wirklich arabische Küche versteht — nicht nur Kebab-Buffet.",
+                text: "Wir wollten niemanden, der nur nett klingt. Wir wollten das Gefuehl, dass unsere Zaffe, unser Essen und unsere Familienrealitaet wirklich verstanden werden.",
                 rating: 5,
-                culture: "🌙 Arabische Hochzeit",
+                culture: "🌙 Arabisch · Venue + Catering",
               },
               {
                 name: "Priya & Rohan",
                 city: "München",
-                text: "Unser Baraat-Einzug war unvergesslich. Die Location kannte sogar Sangeet-Abende. Solche Partner findet man nicht über Google.",
+                text: "Google gibt dir Optionen. Aber nicht das Vertrauen, dass Raum, Ablauf und Familie wirklich zusammenpassen. Genau das hat uns gefehlt.",
                 rating: 5,
-                culture: "🇮🇳 Indische Hochzeit",
+                culture: "🇮🇳 Indisch · Baraat + Sangeet",
               },
             ].map((review, i) => (
               <div
@@ -733,8 +818,8 @@ export default function LandingPage() {
                     <Star key={j} className="w-4 h-4 fill-current text-accent-gold" />
                   ))}
                 </div>
-                <p className="text-[13.5px] text-foreground/80 leading-relaxed mb-5 italic font-display">
-                  „{review.text}"
+                <p className="text-[14px] text-foreground/80 leading-relaxed mb-5 italic font-display">
+                  „{review.text}“
                 </p>
                 <div className="flex items-center justify-between">
                   <div>
@@ -754,10 +839,10 @@ export default function LandingPage() {
           {/* Trust bars */}
           <div className="flex flex-wrap items-center justify-center gap-8 py-8 border-t border-b border-line">
             {[
-              { icon: Shield,   label: "Verifizierte Dienstleister"  },
-              { icon: Heart,    label: "Keine versteckten Kosten"     },
-              { icon: Users,    label: "400+ Ø Gäste betreut"        },
-              { icon: Sparkles, label: "KI-gestützte Passgenauigkeit" },
+              { icon: Shield,   label: "Verifizierte Partnerprofile" },
+              { icon: Heart,    label: "Kuratiert mit Blick fuer Familie und Stil" },
+              { icon: Users,    label: "Gemacht fuer grosse Feiern" },
+              { icon: Sparkles, label: "Passung statt Portal-Laerm" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="trust-badge reveal">
                 <Icon className="w-4 h-4 text-accent-gold" />
@@ -778,18 +863,20 @@ export default function LandingPage() {
             className="font-display font-semibold text-foreground mb-5 tracking-tight leading-tight"
             style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)" }}
           >
-            Euer großer Tag beginnt<br />
-            <em className="italic gold-gradient-text">mit der richtigen Entscheidung.</em>
+            Eure Planung darf sich
+            <br />
+            <em className="italic gold-gradient-text">frueh sicher und besonders anfuehlen.</em>
           </h2>
           <p className="text-text-muted text-[14.5px] leading-relaxed mb-10 max-w-lg mx-auto">
-            Über 500 Dienstleister warten darauf, eure Geschichte zu einem unvergesslichen Erlebnis zu machen.
+            Nicht mit noch mehr offenen Tabs, sondern mit einer klaren Richtung,
+            einem starken Brief und einer Auswahl, die Herz und Kopf zusammenbringt.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/matching"
               className="px-9 py-4 rounded-2xl text-[14px] font-semibold text-white gold-gradient-bg shadow-lg hover:opacity-92 transition-all flex items-center gap-2"
             >
-              Kostenlos Matching starten
+              Auswahl beginnen
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

@@ -1,0 +1,61 @@
+# robots.txt for MosaicMatch AI
+# Allow search engines and citation-providing AI crawlers, block raw scrapers.
+
+User-agent: *
+Allow: /
+Allow: /hochzeit/
+Allow: /preise
+Allow: /matching
+Allow: /pricing.md
+Allow: /llms.txt
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+
+# OpenAI GPTBot (ChatGPT Search & citations)
+User-agent: GPTBot
+Allow: /
+Allow: /hochzeit/
+Allow: /preise
+Allow: /pricing.md
+Allow: /llms.txt
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+
+# PerplexityBot (Perplexity citations & search)
+User-agent: PerplexityBot
+Allow: /
+Allow: /hochzeit/
+Allow: /preise
+Allow: /pricing.md
+Allow: /llms.txt
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+
+# ClaudeBot (Anthropic citations)
+User-agent: ClaudeBot
+Allow: /
+Allow: /hochzeit/
+Allow: /preise
+Allow: /pricing.md
+Allow: /llms.txt
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+
+# Google-Extended (Google Gemini & AI Overviews context)
+User-agent: Google-Extended
+Allow: /
+Allow: /hochzeit/
+Allow: /preise
+Allow: /pricing.md
+Allow: /llms.txt
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+
+# CCBot (Common Crawl - block raw training scraper to protect B2B data)
+User-agent: CCBot
+Disallow: /

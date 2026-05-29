@@ -1,0 +1,39 @@
+# MosaicMatch AI — Cultural Wedding OS
+
+MosaicMatch AI (https://mosaicmatch.ai) is a premium, culture-intelligent matching marketplace and planning OS for multicultural weddings in the DACH region (Germany, Austria, Switzerland).
+
+We solve a major planning friction: traditional wedding portals assume small, standard Western celebrations (50-120 guests), completely failing the requirements of complex cultural events (Turkish, Arabic, Kurdish, Albanian, Indian, Pakistani, Persian, Balkan, etc.) which often feature 200-800 guests, multi-lingual family invitations, religious rituals, and strict sound or external catering restrictions.
+
+---
+
+## Core Product Capabilities
+
+### 1. Euer Planungs-Studio (B2C Planners)
+- **Eure Checkliste**: Time-based milestone checklist pre-seeded with traditional cultural rituals (e.g., Nikah preparations, Kına-Abend, Zaffe coordination).
+- **Euer Budget**: Comprehensive expense tracker split into categories (Saal, Catering, Deko, DJ & Musik) with custom paid statuses and puffer alerts.
+- **Eure Gästeliste**: Family groupings coordinator allowing couples to segment invitations by family sides (Braut vs. Bräutigam) and filter dietary conditions (e.g., 100% Halal-Verpflegung, Vegetarian).
+- **Eure Homepage**: Shared public RSVP microcopy templates featuring live countdown timers and real-time RSVPs synchronization.
+- **Kultur-Matching**: Interactive multi-criteria quiz mapping couples directly to highly compatible regional professionals.
+
+### 2. Euer Dienstleister-Cockpit (B2B SaaS Portal)
+- **Partner Tiers**: Free, Starter, Verified Pro, and Premium Venue profiles.
+- **Specialized Filters**: Searchable profile indexing based on capacity limit (200-800+), external kitchen allowance, halal status, language capabilities, and noise exemptions.
+- **AI Response Agent**: Server-side Google Gemini integration producing culturally sensitive, bi-lingual email draft layouts to address customer requests instantly.
+- **Stripe Simulator**: High-fidelity payment simulator managing provider subscriptions securely.
+
+---
+
+## AI & Data Architectures
+- **Tech Stack**: Next.js (App Router), TypeScript, Tailwind CSS v4, Firebase Firestore.
+- **AI Models**: Google Gemini (`gemini-2.5-flash`) generating regional planning guides and custom communications.
+- **Dual Themes**: Complete, fluid, accessible design variables system (Stone + Gold luxury tones).
+
+---
+
+## Navigation Directory Links
+- **Startseite**: `/`
+- **Traum-Matching (Quiz)**: `/matching`
+- **Planungs-Studio**: `/app/checkliste`
+- **Partner-Preise**: `/preise`
+- **Dienstleister-Portal**: `/vendor-dashboard`
+- **Dynamic Directories**: `/hochzeit/[culture]/[category]/[city]`

@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.gstack/
+
+# Temporary logs and tools
+.agent/
+.agents/
+*.log
+/*.png
+/tmp-*.png
+ui-ux-pro-max-skill/
+design-system/
+memory/
+DESIGN.md
+blueprint-edit.md
+blueprint.md
+brainstorming.md
+prompts.md
