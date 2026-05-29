@@ -1,26 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN SYSTEM — Airbnb-Spirit × Kultur-Herz
+   Warm · Human · Intuitive · Discovery-First
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm Cream Light System — Airbnb-inspired */
+  --background:          #fffdf9;
+  --foreground:          #1a1614;
+  --surface:             #faf7f2;
+  --surface-raised:      #ffffff;
+  --card-bg:             rgba(255, 253, 249, 0.85);
+  --card-border:         rgba(26, 22, 20, 0.08);
+  --card-bg-solid:       #ffffff;
+  --card-bg-solid-hover: #faf7f2;
+  --accent-gold:         #c07c1a;
+  --accent-gold-light:   #e8a830;
+  --accent-gold-hover:   #a36514;
+  --accent-warm:         #e07060;
+  --accent-warm-light:   #f5897a;
+  --accent-emerald:      #2d7a50;
+  --accent-rose:         #b5334a;
+  --text-muted:          #6b6360;
+  --text-subtle:         #a09896;
+  --line:                rgba(26, 22, 20, 0.07);
+  --shadow-sm:           0 1px 4px rgba(26,22,20,0.06);
+  --shadow-md:           0 4px 16px rgba(26,22,20,0.09);
+  --shadow-lg:           0 8px 32px rgba(26,22,20,0.12);
+  --shadow-gold:         rgba(192, 124, 26, 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  /* Warm Obsidian — not cold, like a cozy evening */
+  --background:          #141210;
+  --foreground:          #f5f0eb;
+  --surface:             #1d1a17;
+  --surface-raised:      #252118;
+  --card-bg:             rgba(25, 22, 18, 0.85);
+  --card-border:         rgba(245, 240, 235, 0.07);
+  --card-bg-solid:       #1d1a17;
+  --card-bg-solid-hover: #252118;
+  --accent-gold:         #e8a830;
+  --accent-gold-light:   #f5c855;
+  --accent-gold-hover:   #f5c855;
+  --accent-warm:         #f5897a;
+  --accent-warm-light:   #ffaa98;
+  --accent-emerald:      #34c278;
+  --accent-rose:         #f4617a;
+  --text-muted:          #9a9390;
+  --text-subtle:         #5e5a57;
+  --line:                rgba(245, 240, 235, 0.07);
+  --shadow-sm:           0 1px 4px rgba(0,0,0,0.25);
+  --shadow-md:           0 4px 16px rgba(0,0,0,0.35);
+  --shadow-lg:           0 8px 32px rgba(0,0,0,0.45);
+  --shadow-gold:         rgba(232, 168, 48, 0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display: 'Lora', Georgia, serif;
+
+  --color-background:        var(--background);
+  --color-foreground:        var(--foreground);
+  --color-surface:           var(--surface);
+  --color-surface-raised:    var(--surface-raised);
+  --color-card-bg-solid:     var(--card-bg-solid);
+  --color-card-bg-solid-hover: var(--card-bg-solid-hover);
+  --color-text-muted:        var(--text-muted);
+  --color-text-subtle:       var(--text-subtle);
+  --color-accent-gold:       var(--accent-gold);
+  --color-accent-gold-light: var(--accent-gold-light);
+  --color-accent-gold-hover: var(--accent-gold-hover);
+  --color-accent-warm:       var(--accent-warm);
+  --color-accent-warm-light: var(--accent-warm-light);
+  --color-accent-emerald:    var(--accent-emerald);
+  --color-accent-rose:       var(--accent-rose);
+  --color-line:              var(--line);
+
+  --animate-float:           float 6s ease-in-out infinite;
+  --animate-fade-up:         fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in:         fade-in 0.5s ease forwards;
+  --animate-pulse-soft:      pulse-soft 4s ease-in-out infinite;
+  --animate-slide-up:        slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ─── Keyframes ─────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes fade-up {
+  0%   { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 0.9; transform: scale(1.05); }
+}
+
+@keyframes shimmer-card {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes slide-up {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Base ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:      var(--background);
+  color:           var(--foreground);
+  font-family:     var(--font-sans);
+  overflow-x:      hidden;
+  letter-spacing:  -0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering:  optimizeLegibility;
 }
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+/* ─── Glass ─────────────────────────────────── */
+.glass {
+  background:    var(--card-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border:        1px solid var(--card-border);
+}
+
+/* ─── Airbnb-style Listing Card ─────────────── */
+.listing-card {
+  background:    var(--card-bg-solid);
+  border-radius: 20px;
+  overflow:      hidden;
+  transition:    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                 box-shadow 0.3s ease;
+  cursor:        pointer;
+}
+.listing-card:hover {
+  transform:  translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.listing-card-img {
+  width:          100%;
+  aspect-ratio:   4/3;
+  object-fit:     cover;
+  display:        block;
+  transition:     transform 0.5s ease;
+}
+.listing-card:hover .listing-card-img {
+  transform: scale(1.03);
+}
+
+/* ─── Heart / Wishlist Button ───────────────── */
+.heart-btn {
+  position:   absolute;
+  top:        14px;
+  right:      14px;
+  width:      36px;
+  height:     36px;
+  border-radius: 50%;
+  display:    flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(8px);
+  border:     none;
+  cursor:     pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.2s ease;
+  z-index:    2;
+}
+.heart-btn:hover {
+  transform: scale(1.15);
+  background: rgba(255,255,255,1);
+}
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  55% { transform: scale(0.85); }
+  75% { transform: scale(1.15); }
+  90% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.heart-btn.active {
+  background: var(--accent-rose) !important;
+  color: white !important;
+  animation: heart-pop 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.25) both;
+}
+.heart-btn.active svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* ─── Search Bar — Airbnb style ─────────────── */
+.search-bar {
+  background:    var(--surface-raised);
+  border-radius: 60px;
+  border:        1px solid var(--card-border);
+  box-shadow:    var(--shadow-md);
+  display:       flex;
+  align-items:   stretch;
+  overflow:      hidden;
+  transition:    box-shadow 0.25s ease;
+}
+.search-bar:focus-within {
+  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(192, 124, 26, 0.12);
+}
+.search-field {
+  flex:        1;
+  min-width:   0;
+  border:      none;
+  background:  transparent;
+  padding:     14px 0;
+  font-size:   13.5px;
+  font-weight: 500;
+  color:       var(--foreground);
+  outline:     none;
+  cursor:      text;
+  font-family: var(--font-sans);
+}
+.search-field::placeholder { color: var(--text-subtle); }
+.search-divider {
+  width:      1px;
+  background: var(--line);
+  margin:     12px 0;
+  flex-shrink: 0;
+}
+.search-btn {
+  margin:        6px;
+  padding:       0 22px;
+  border-radius: 60px;
+  background:    var(--accent-gold);
+  color:         white;
+  font-size:     13px;
+  font-weight:   600;
+  border:        none;
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  transition:    background 0.2s ease, transform 0.15s ease;
+  white-space:   nowrap;
+  font-family:   var(--font-sans);
+  flex-shrink:   0;
+}
+.search-btn:hover { background: var(--accent-gold-hover); transform: scale(1.02); }
+
+/* ─── Category Chip ─────────────────────────── */
+.category-chip {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            6px;
+  padding:        12px 6px;
+  cursor:         pointer;
+  border-bottom:  2.5px solid transparent;
+  transition:     border-color 0.2s ease, opacity 0.2s ease;
+  opacity:        0.6;
+  white-space:    nowrap;
+  font-family:    var(--font-sans);
+  min-width:      70px;
+}
+.category-chip:hover { opacity: 0.9; }
+.category-chip.active {
+  border-bottom-color: var(--foreground);
+  opacity: 1;
+}
+.category-chip-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+.category-chip-label {
+  font-size:   11px;
+  font-weight: 600;
+  color:       var(--foreground);
+  letter-spacing: 0;
+}
+
+/* ─── Scrollytelling Reveal ─────────────────── */
+.reveal {
+  opacity:   0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.05s; }
+.reveal-d2 { transition-delay: 0.10s; }
+.reveal-d3 { transition-delay: 0.15s; }
+.reveal-d4 { transition-delay: 0.22s; }
+.reveal-d5 { transition-delay: 0.30s; }
+.reveal-d6 { transition-delay: 0.38s; }
+
+/* ─── Gold Utilities ────────────────────────── */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #a36514 0%, #e8a830 50%, #c07c1a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .gold-gradient-text {
+  background: linear-gradient(135deg, #e8a830 0%, #f5c855 50%, #e8a830 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #e8a830 0%, #c07c1a 100%);
+}
+
+/* ─── Rating stars ──────────────────────────── */
+.star-rating {
+  color:      #c07c1a;
+  font-size:  12px;
+  font-weight: 700;
+  display:    flex;
+  align-items: center;
+  gap:        3px;
+}
+
+/* ─── Warm Pill Tag ─────────────────────────── */
+.pill-tag {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           5px;
+  padding:       4px 10px;
+  border-radius: 99px;
+  font-size:     11px;
+  font-weight:   600;
+  letter-spacing: 0;
+}
+
+/* ─── Airbnb-style Section Title ────────────── */
+.section-title {
+  font-family:  var(--font-display);
+  font-size:    clamp(1.6rem, 3vw, 2.4rem);
+  font-weight:  600;
+  color:        var(--foreground);
+  letter-spacing: -0.02em;
+  line-height:  1.25;
+}
+
+/* ─── Trust Badge ───────────────────────────── */
+.trust-badge {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  font-size:   13px;
+  font-weight: 500;
+  color:       var(--text-muted);
+}
+
+/* ─── Focus ─────────────────────────────────── */
+:focus-visible {
+  outline:        2px solid var(--accent-gold);
+  outline-offset: 3px;
+  border-radius:  6px;
+}
+::selection {
+  background: rgba(232, 168, 48, 0.2);
+  color:      var(--foreground);
+}
+
+/* ─── Responsive section spacing ───────────── */
+.sec { padding-top: 52px; padding-bottom: 52px; }
+@media (min-width: 768px)  { .sec { padding-top: 72px; padding-bottom: 72px; } }
+@media (min-width: 1024px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
